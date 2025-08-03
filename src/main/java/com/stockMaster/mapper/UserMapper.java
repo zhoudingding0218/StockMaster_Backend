@@ -1,13 +1,36 @@
 package com.stockMaster.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.github.pagehelper.Page;
+import com.stockMaster.annotation.AutoFill;
+import com.stockMaster.dto.UserQuery;
+import com.stockMaster.entity.Role;
 import com.stockMaster.entity.User;
+import com.stockMaster.entity.UserRole;
+import com.stockMaster.enumeration.OperationType;
+import com.stockMaster.vo.UserVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 @Mapper
 public interface UserMapper{
 
+    Page<UserVo> pageQuery(UserQuery userQuery);
+
     @Select("select * from user where email = #{email}")
     User getByUserEmail(String email);
+
+    @Select("select * from user where id = #{userId}")
+    User getByUserId(Long userId);
+
+    @Select("select * from user")
+    List<User> getUserList();
+
+    @AutoFill(value = OperationType.INSERT)
+    void insert(User user);
+
+    @AutoFill(value = OperationType.INSERT)
+    void insertRole(UserRole userRole);
+
 }

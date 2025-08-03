@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.stockMaster.mapper.UserMapper">
+    <select id="pageQuery" resultType="com.stockMaster.vo.UserVo">
+        select * from user
+        <where>
+            <if test="username!=null and username != '' ">
+                and username like concat('%',#{username},'%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into user(username,password,email,status,create_time,update_time,create_user,update_user)
+        values (#{username},#{password},#{email},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+    </insert>
+
+    <insert id="insertRole" useGeneratedKeys="true" keyProperty="id">
+        insert into user_role(user_id,role_id,create_time,update_time,create_user,update_user)
+        values (#{userId},#{roleId},#{createTime},#{updateTime},#{createUser},#{updateUser})
+    </insert>
+
+</mapper>

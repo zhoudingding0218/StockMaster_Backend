@@ -3,11 +3,6 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.stockMaster.mapper.SalesOrderDetailMapper">
 
-<!--    <insert id="insert" useGeneratedKeys="true" keyProperty="id">-->
-<!--        insert into sales_order_detail (sales_order_id,product_id, quantity, price,sku_code)-->
-<!--        values (#{salesOrderId},#{productId},#{quantity},#{price},#{skuCode})-->
-<!--    </insert>-->
-
     <insert id="insertBatch">
         insert into sales_order_detail (sales_order_id,product_id, quantity, price, sku_code)
         values

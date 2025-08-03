@@ -12,6 +12,8 @@ public class InventoryTransaction implements Serializable {
 
     private Long id;
 
+    private Long inventoryId ;
+
     private String skuCode;
 
     private Integer type;

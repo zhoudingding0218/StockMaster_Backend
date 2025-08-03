@@ -8,10 +8,10 @@
             <if test="name!=null">
                 and name like concat('%',#{name},'%')
             </if>
-            <if test="type!=null">
+            <if test="type!=null  and type != ''">
                 and type = #{type}
             </if>
-            <if test="status!=null">
+            <if test="status!=null ">
                 and status = #{status}
             </if>
         </where>

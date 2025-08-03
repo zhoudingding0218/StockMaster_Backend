@@ -21,7 +21,7 @@
         update customer
         <set>
             <if test="name!=null">name=#{name},</if>
-            <if test="type!=null">type=#{type},</if>
+            <if test="type!=null and type != ''">type=#{type},</if>
             <if test="description!=null">description=#{description},</if>
             <if test="address!=null">address=#{address},</if>
             <if test="postCode!=null">post_code=#{postCode},</if>

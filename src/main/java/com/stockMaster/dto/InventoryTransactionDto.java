@@ -9,8 +9,20 @@ import java.util.Map;
 @Data
 public class InventoryTransactionDto implements Serializable {
 
-    private Long customerId;
+    private Long salesOrderId;
 
-    private List<Map<String, Object>> productList;
+    private Long inventoryId;
+
+    private String number;
+
+    private Integer type;
+
+    private String color;
+
+    private String size;
+
+    private Integer stock;
+
+    private String remark;
 
 }

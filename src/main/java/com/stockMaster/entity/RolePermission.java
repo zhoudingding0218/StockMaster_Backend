@@ -14,8 +14,7 @@ public class RolePermission implements Serializable {
 
     private Long roleId;
 
-    private Long permissionId;
+    private String permissionList;
 
-    private LocalDateTime createTime;
 
 }

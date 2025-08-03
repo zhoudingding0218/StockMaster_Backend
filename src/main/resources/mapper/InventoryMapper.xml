@@ -10,11 +10,11 @@
             <if test="productNumber!=null">
                 and inventory.product_number = #{productNumber}
             </if>
-            <if test="color!=null">
-                and inventory.color = #{color}
+            <if test="color!=null and color != '' ">
+                and product.color = #{color}
             </if>
-            <if test="size!=null">
-                and inventory.size = #{size}
+            <if test="size!=null and size != ''">
+                and product.size = #{size}
             </if>
         </where>
         order by product.create_time desc
@@ -25,5 +25,35 @@
         values (#{productId},#{skuCode},#{stock})
     </insert>
 
+    <insert id="insertTransaction" useGeneratedKeys="true" keyProperty="id">
+        insert into inventory_transaction(inventory_id,sku_code,type,stock,remark,create_time,create_user,sales_order_id)
+        values (#{inventoryId},#{skuCode},#{type},#{stock},#{remark},#{createTime},#{createUser},#{salesOrderId})
+    </insert>
+
+    <update id="update" parameterType="com.stockMaster.entity.Inventory">
+        update inventory
+        <set>
+            <if test="stock!=null">stock=#{stock},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="transactionPageQuery" resultType="com.stockMaster.vo.InventoryTransactionVo">
+        select *
+        from inventory_transaction
+        left join user on inventory_transaction.create_user = user.id
+        <where>
+            <if test="userId!=null  and userId != ''">
+                and inventory_transaction.create_user = #{userId}
+            </if>
+            <if test="type!=null  and type != ''">
+                and inventory_transaction.type = #{type}
+            </if>
+            <if test="inventoryId!=null">
+                and inventory_transaction.inventory_id = #{inventoryId}
+            </if>
+        </where>
+        order by inventory_transaction.create_time desc
+    </select>
 
 </mapper>

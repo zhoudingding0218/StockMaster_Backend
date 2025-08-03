@@ -15,6 +15,6 @@ public class InventoryQuery implements Serializable {
 
     private String color;
 
-    private Integer size;
+    private String size;
 
 }

@@ -14,6 +14,4 @@ public class Role implements Serializable {
 
     private String roleName;
 
-    private LocalDateTime createTime;
-
 }
