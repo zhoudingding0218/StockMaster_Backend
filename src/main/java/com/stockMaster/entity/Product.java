@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -28,16 +29,16 @@ public class Product implements Serializable {
 
     private String skuCode;
 
-    @TableField(fill = FieldFill.INSERT)
+    private Integer status;
+
+    private BigDecimal price;
+
     private LocalDateTime createTime;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
-    @TableField(fill = FieldFill.INSERT)
     private Long createUser;
 
-    @TableField(fill = FieldFill.INSERT_UPDATE)
     private Long updateUser;
 
 }

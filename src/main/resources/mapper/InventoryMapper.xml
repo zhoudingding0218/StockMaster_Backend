@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.stockMaster.mapper.InventoryMapper">
+    <select id="pageQuery" resultType="com.stockMaster.vo.InventoryVo">
+        select *
+        from inventory
+        left join product on inventory.sku_code = product.sku_code
+        <where>
+            <if test="productNumber!=null">
+                and inventory.product_number = #{productNumber}
+            </if>
+            <if test="color!=null">
+                and inventory.color = #{color}
+            </if>
+            <if test="size!=null">
+                and inventory.size = #{size}
+            </if>
+        </where>
+        order by product.create_time desc
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into inventory(product_id,sku_code,stock)
+        values (#{productId},#{skuCode},#{stock})
+    </insert>
+
+
+</mapper>

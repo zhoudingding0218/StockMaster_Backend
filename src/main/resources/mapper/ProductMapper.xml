@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.stockMaster.mapper.ProductMapper">
+    <select id="pageQuery" resultType="com.stockMaster.entity.Product">
+        select * from product
+        <where>
+            <if test="name!=null">
+                and name like concat('%',#{name},'%')
+            </if>
+            <if test="type!=null">
+                and type = #{type}
+            </if>
+            <if test="status!=null">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="getAllProductNumber" resultType="java.lang.String">
+        SELECT DISTINCT product_number
+        FROM product
+        <where>
+            <if test="type != null">
+                type = #{type}
+            </if>
+        </where>
+    </select>
+
+    <select id="getAllProductColor" resultType="java.lang.String">
+        SELECT DISTINCT color
+        FROM product
+        <where>
+            <if test="type != null">
+                type = #{type}
+            </if>
+            <if test="number != null">
+                product_number = #{number}
+            </if>
+        </where>
+    </select>
+
+    <select id="getAllProductSize" resultType="com.stockMaster.entity.Product">
+        SELECT DISTINCT size
+        FROM product
+        <where>
+            <if test="type != null">
+                type = #{type}
+            </if>
+            <if test="number != null">
+                product_number = #{number}
+            </if>
+            <if test="color != null">
+                color = #{color}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into product(product_number,name,type,color,size,image,price,status,sku_code,create_time,update_time,create_user,update_user)
+        values (#{productNumber},#{name},#{type},#{color},#{size},#{image},#{price},#{status},#{skuCode},#{createTime},#{updateTime},#{createUser},#{updateUser})
+    </insert>
+
+    <update id="update" parameterType="com.stockMaster.entity.Product">
+        update product
+        <set>
+            <if test="productNumber!=null">product_number=#{productNumber},</if>
+            <if test="name!=null">name=#{name},</if>
+            <if test="type!=null">type=#{type},</if>
+            <if test="price!=null">price=#{price},</if>
+            <if test="color!=null">color=#{color},</if>
+            <if test="size!=null">size=#{size},</if>
+            <if test="status!=null">status=#{status},</if>
+            <if test="updateTime!=null">update_time=#{updateTime},</if>
+            <if test="updateUser!=null">update_user=#{updateUser},</if>
+            <if test="image!=null">image=#{image},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

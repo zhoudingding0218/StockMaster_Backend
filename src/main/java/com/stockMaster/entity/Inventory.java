@@ -12,6 +12,8 @@ public class Inventory implements Serializable {
 
     private Long id;
 
+    private Long productId;
+
     private String skuCode;
 
     private Integer stock;

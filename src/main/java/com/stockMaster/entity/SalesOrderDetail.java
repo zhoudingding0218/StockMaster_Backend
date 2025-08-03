@@ -15,6 +15,8 @@ public class SalesOrderDetail implements Serializable {
 
     private Long salesOrderId;
 
+    private Long productId;
+
     private String skuCode;
 
     private Integer quantity;
