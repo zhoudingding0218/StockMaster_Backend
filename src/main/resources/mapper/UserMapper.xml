@@ -22,4 +22,14 @@
         values (#{userId},#{roleId},#{createTime},#{updateTime},#{createUser},#{updateUser})
     </insert>
 
+    <update id="update" parameterType="com.stockMaster.dto.UserDto">
+        update user
+        <set>
+            <if test="username!=null">username=#{username},</if>
+            <if test="updateTime!=null">update_time=#{updateTime},</if>
+            <if test="updateUser!=null">update_user=#{updateUser},</if>
+        </set>
+        where email = #{email}
+    </update>
+
 </mapper>

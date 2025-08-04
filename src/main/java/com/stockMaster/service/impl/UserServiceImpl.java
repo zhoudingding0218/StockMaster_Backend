@@ -118,4 +118,31 @@ public class UserServiceImpl implements UserService {
         return userVo;
     }
 
+    @Override
+    public void update(UserDto userDto) {
+        // update user info
+        userMapper.update(userDto);
+        User user = userMapper.getByUserEmail(userDto.getEmail());
+        // delete role
+        Long userId = user.getId();
+        userMapper.deleteRole(userId);
+        // add role
+        Long roleId = userDto.getRole();
+        UserRole userRole = new UserRole();
+        userRole.setUserId(userId);
+        userRole.setRoleId(roleId);
+        userMapper.insertRole(userRole);
+    }
+
+    @Override
+    @Transactional
+    public void deleteByEmail(String email) {
+        User user = userMapper.getByUserEmail(email);
+        Long userId = user.getId();
+        //delete user_role
+        userMapper.deleteRole(userId);
+        //delete user
+        userMapper.delteByEmail(email);
+    }
+
 }

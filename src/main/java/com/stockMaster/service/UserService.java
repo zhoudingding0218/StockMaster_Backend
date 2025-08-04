@@ -19,4 +19,8 @@ public interface UserService {
     void save(UserDto user);
 
     UserVo getUserInfo(Long userId);
+
+    void update(UserDto userDto);
+
+    void deleteByEmail(String email);
 }

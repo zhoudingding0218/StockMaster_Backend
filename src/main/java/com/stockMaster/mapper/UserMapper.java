@@ -2,12 +2,14 @@ package com.stockMaster.mapper;
 
 import com.github.pagehelper.Page;
 import com.stockMaster.annotation.AutoFill;
+import com.stockMaster.dto.UserDto;
 import com.stockMaster.dto.UserQuery;
 import com.stockMaster.entity.Role;
 import com.stockMaster.entity.User;
 import com.stockMaster.entity.UserRole;
 import com.stockMaster.enumeration.OperationType;
 import com.stockMaster.vo.UserVo;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -32,5 +34,14 @@ public interface UserMapper{
 
     @AutoFill(value = OperationType.INSERT)
     void insertRole(UserRole userRole);
+
+    @AutoFill(value = OperationType.UPDATE)
+    void update(UserDto userDto);
+
+    @Delete("delete from user_role where user_id=#{userId}")
+    void deleteRole(Long userId);
+
+    @Delete("delete from user where email=#{email}")
+    void delteByEmail(String email);
 
 }

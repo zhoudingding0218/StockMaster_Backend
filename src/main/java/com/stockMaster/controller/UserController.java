@@ -66,4 +66,16 @@ public class UserController {
         return R.success(userVo);
     }
 
+    @PutMapping()
+    public R<String> update(@RequestBody UserDto userDto){
+        userService.update(userDto);
+        return R.success("用户信息修改成功");
+    }
+
+    @DeleteMapping("/{email}")
+    public R<String> update(@PathVariable String email){
+        userService.deleteByEmail(email);
+        return R.success("用户删除成功");
+    }
+
 }
