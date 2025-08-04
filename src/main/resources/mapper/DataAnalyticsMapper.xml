@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.stockMaster.mapper.DataAnalyticsMapper">
+    <select id="getTopSellingRank" resultType="com.stockMaster.vo.TopSellingVo">
+        select sku_code,sum(quantity) as sales
+        from sales_order_detail
+        <where>
+            <if test="start!=null and end !=null ">
+                and DATE(create_time) between #{start} and #{end}
+            </if>
+        </where>
+        group by sku_code
+        order by sales desc
+        limit 5
+    </select>
+
+    <select id="getSalesForecast" resultType="java.lang.Integer">
+        SELECT sales_volume
+        FROM (
+            SELECT *,
+            ROW_NUMBER() OVER (PARTITION BY date ORDER BY create_time DESC) AS rn
+            FROM stockMaster.sales_forecast
+        ) t
+        WHERE rn = 1
+        <if test="type != null and type!= 'All'">
+            AND type = #{type}
+        </if>
+        <if test="forecastBy != null and forecastBy != 'All'">
+            AND sku_code = #{forecastBy}
+        </if>
+        <if test="date != null">
+            AND date = #{date}
+        </if>
+    </select>
+</mapper>

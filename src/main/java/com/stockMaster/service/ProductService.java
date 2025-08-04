@@ -25,6 +25,8 @@ public interface ProductService {
 
     List<Map<String,Object>> getAllTypes();
 
+    List<Map<String,Object>> getAllSkuCode(ProductInfoQuery productInfoQuery);
+
     List<Map<String,Object>> getAllProductNumber(ProductInfoQuery productInfoQuery);
 
     List<Map<String,Object>> getAllProductColor(ProductInfoQuery productInfoQuery);

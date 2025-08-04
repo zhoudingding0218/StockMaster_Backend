@@ -62,6 +62,7 @@ public class SalesOrderServiceImpl implements SalesOrderService {
             detail.setQuantity(num);
             detail.setProductId(product.getId());
             detail.setId(null);
+            detail.setCreateTime(LocalDateTime.now());
 
             BigDecimal amount = product.getPrice().multiply(BigDecimal.valueOf(num));
             totalAmount = totalAmount.add(amount);

@@ -64,6 +64,13 @@ public class ProductController {
         return R.success(typeList);
     }
 
+    @GetMapping("/allSkuCode")
+    public R<List<Map<String,Object>>> getAllSkuCode(ProductInfoQuery productInfoQuery){
+        log.info("type:{}",productInfoQuery.getType());
+        List<Map<String,Object>> skuList = productService.getAllSkuCode(productInfoQuery);
+        return R.success(skuList);
+    }
+
     @GetMapping("/allProductNumber")
     public R<List<Map<String,Object>>> getAllProductNumber(ProductInfoQuery productInfoQuery){
         List<Map<String,Object>> numberList = productService.getAllProductNumber(productInfoQuery);

@@ -23,4 +23,6 @@ public class SalesOrderDetail implements Serializable {
 
     private BigDecimal price;
 
+    private LocalDateTime createTime;
+
 }

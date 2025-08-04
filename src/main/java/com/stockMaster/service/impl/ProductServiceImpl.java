@@ -92,6 +92,23 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public List<Map<String, Object>> getAllSkuCode(ProductInfoQuery productInfoQuery) {
+        List<String> skuList = productMapper.getAllProductSku(productInfoQuery);
+        List<Map<String,Object>> result = new ArrayList<>();
+        Map<String,Object> all = new HashMap<>();
+        all.put("id","All");
+        all.put("label","All");
+        result.add(all);
+        skuList.forEach(sku->{
+            Map<String,Object> map = new HashMap<>();
+            map.put("id",sku);
+            map.put("label",sku);
+            result.add(map);
+        });
+        return result;
+    }
+
+    @Override
     public List<Map<String, Object>> getAllProductNumber(ProductInfoQuery productInfoQuery) {
         List<String> numberList = productMapper.getAllProductNumber(productInfoQuery);
         List<Map<String,Object>> result = new ArrayList<>();

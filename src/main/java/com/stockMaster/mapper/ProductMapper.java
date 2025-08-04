@@ -32,6 +32,9 @@ public interface ProductMapper {
     @Select("SELECT distinct type from product")
     List<String> getAllTypes();
 
+    @Select("SELECT distinct sku_code from product where type=#{type}")
+    List<String> getAllProductSku(ProductInfoQuery productInfoQuery);
+
     List<String> getAllProductNumber(ProductInfoQuery productInfoQuery);
 
     List<String> getAllProductColor(ProductInfoQuery productInfoQuery);

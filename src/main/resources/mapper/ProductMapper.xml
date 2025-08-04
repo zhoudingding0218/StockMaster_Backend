@@ -33,10 +33,10 @@
         FROM product
         <where>
             <if test="type != null">
-                type = #{type}
+                and type = #{type}
             </if>
             <if test="number != null">
-                product_number = #{number}
+                and product_number = #{number}
             </if>
         </where>
     </select>
@@ -46,13 +46,13 @@
         FROM product
         <where>
             <if test="type != null">
-                type = #{type}
+                and type = #{type}
             </if>
             <if test="number != null">
-                product_number = #{number}
+                and product_number = #{number}
             </if>
             <if test="color != null">
-                color = #{color}
+                and color = #{color}
             </if>
         </where>
     </select>
