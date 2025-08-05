@@ -13,6 +13,8 @@ import com.stockMaster.vo.InventoryVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface InventoryMapper {
 
@@ -28,4 +30,7 @@ public interface InventoryMapper {
     void update(Inventory inventory);
 
     Page<InventoryTransactionVo> transactionPageQuery(InventoryTransactionQuery inventoryTransactionQuery);
+
+    @Select("select * from inventory")
+    List<Inventory> getAllInventory();
 }

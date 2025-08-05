@@ -3,13 +3,13 @@ package com.stockMaster.service.impl;
 import com.stockMaster.dto.DateDto;
 import com.stockMaster.dto.SalesForecastQuery;
 import com.stockMaster.dto.SalesTrendQuery;
-import com.stockMaster.entity.StockAlert;
+import com.stockMaster.entity.Inventory;
 import com.stockMaster.mapper.DataAnalyticsMapper;
+import com.stockMaster.mapper.InventoryMapper;
 import com.stockMaster.service.DataAnalyticsService;
 import com.stockMaster.utils.DateUtils;
 import com.stockMaster.vo.*;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +23,9 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
 
     @Autowired
     private DataAnalyticsMapper dataAnalyticsMapper;
+
+    @Autowired
+    private InventoryMapper inventoryMapper;
 
     @Override
     public List<TopSellingVo> getTopSellingRank(DateDto dateDto) {
@@ -38,6 +41,7 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
     public OverviewVo overview(String date) {
         Integer orders = dataAnalyticsMapper.getOrders(date);
         Integer sales = dataAnalyticsMapper.getSales(date);
+        Integer lowStock = getInventoryAlert().size();
         Integer pendingOrders = dataAnalyticsMapper.getPendingOrders(date);
         Integer canceledOrders = dataAnalyticsMapper.getCanceledOrders(date);
         Integer completedOrdersOrders = dataAnalyticsMapper.getCompletedOrders(date);
@@ -76,7 +80,7 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
         dateDto.setEnd(end.toString());
         List<TopSellingVo> topSellingRank = getTopSellingRank(dateDto);
 
-        OverviewVo report = new OverviewVo(orders,sales,0,pendingOrders,canceledOrders,completedOrdersOrders,salesTrend,topSellingRank);
+        OverviewVo report = new OverviewVo(orders,sales,lowStock,pendingOrders,canceledOrders,completedOrdersOrders,salesTrend,topSellingRank);
         return report;
     }
 
@@ -158,7 +162,6 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
         String currentDate = String.valueOf(LocalDate.now());
         if(period.equals("Next 7 days")){
             dayList = nextDays(7,currentDate);
-            log.info("dayList:{}",dayList);
             for(int i=0;i<dayList.size();i++){
                 salesForecastQuery.setDate(dayList.get(i));
                 Integer salesForecast = dataAnalyticsMapper.getSalesForecast(salesForecastQuery);
@@ -182,8 +185,24 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
     }
 
     @Override
-    public List<StockAlert> getInventoryAlert() {
-        return dataAnalyticsMapper.getStockAlert();
+    public List<InventoryAlertVo> getInventoryAlert() {
+        List<InventoryAlertVo> result = new ArrayList<>();
+        // 获取当前的库存
+        List<Inventory> inventories = inventoryMapper.getAllInventory();
+        // 计算未来7天内的销量
+        String currentDate = String.valueOf(LocalDate.now());
+        String end = String.valueOf(LocalDate.now().plusDays(7));
+        for(int i=0;i<inventories.size();i++){
+            Inventory inventory = inventories.get(i);
+            String sku_code = inventory.getSkuCode();
+            Integer predictedSales = dataAnalyticsMapper.getPredictedSales(sku_code,currentDate,end);
+            if(predictedSales!=null && inventory.getStock()<predictedSales) {
+                Integer gap = inventory.getStock()-predictedSales;
+                InventoryAlertVo alertVo = new InventoryAlertVo(sku_code,inventory.getStock(),predictedSales,gap);
+                result.add(alertVo);
+            }
+        }
+        return result;
     }
 
     public List<String> nextDays(Integer day,String date){

@@ -3,8 +3,6 @@ package com.stockMaster.mapper;
 
 import com.stockMaster.dto.DateDto;
 import com.stockMaster.dto.SalesForecastQuery;
-import com.stockMaster.entity.StockAlert;
-import com.stockMaster.vo.OverviewVo;
 import com.stockMaster.vo.TopSellingVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -43,7 +41,6 @@ public interface DataAnalyticsMapper {
 
     Integer getSalesForecast(SalesForecastQuery salesForecastQuery);
 
-    @Select("select * from stock_alert")
-    List<StockAlert> getStockAlert();
+    Integer getPredictedSales(String skuCode,String start,String end);
 
 }

@@ -19,7 +19,7 @@
         SELECT sales_volume
         FROM (
             SELECT *,
-            ROW_NUMBER() OVER (PARTITION BY date ORDER BY create_time DESC) AS rn
+            ROW_NUMBER() OVER (PARTITION BY date,period ORDER BY create_time DESC) AS rn
             FROM stockMaster.sales_forecast
         ) t
         WHERE rn = 1
@@ -29,8 +29,29 @@
         <if test="forecastBy != null and forecastBy != 'All'">
             AND sku_code = #{forecastBy}
         </if>
+        <if test="forecastPeriod != null">
+            AND period = #{forecastPeriod}
+        </if>
         <if test="date != null">
             AND date = #{date}
         </if>
+    </select>
+
+    <select id="getPredictedSales" resultType="java.lang.Integer">
+        SELECT sum(sales_volume)
+        FROM (
+            SELECT *,
+            ROW_NUMBER() OVER (PARTITION BY date,period ORDER BY create_time DESC) AS rn
+            FROM stockMaster.sales_forecast
+        ) t
+        WHERE rn = 1
+        and period= 'Next 7 days'
+        <if test="start != null and end !=null ">
+            AND date between #{start} and #{end}
+        </if>
+        <if test="skuCode != null">
+            AND sku_code=#{skuCode}
+        </if>
+
     </select>
 </mapper>

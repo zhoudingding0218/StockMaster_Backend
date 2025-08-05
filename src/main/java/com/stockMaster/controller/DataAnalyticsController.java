@@ -4,8 +4,8 @@ import com.stockMaster.common.R;
 import com.stockMaster.dto.DateDto;
 import com.stockMaster.dto.SalesForecastQuery;
 import com.stockMaster.dto.SalesTrendQuery;
-import com.stockMaster.entity.StockAlert;
 import com.stockMaster.service.DataAnalyticsService;
+import com.stockMaster.vo.InventoryAlertVo;
 import com.stockMaster.vo.OverviewVo;
 import com.stockMaster.vo.SalesTrendVo;
 import com.stockMaster.vo.TopSellingVo;
@@ -51,8 +51,8 @@ public class DataAnalyticsController {
     }
 
     @GetMapping("/inventoryAlert")
-    public R<List<StockAlert>> getInventoryAlert() {
-        List<StockAlert> stockAlerts = dataAnalyticsService.getInventoryAlert();
-        return R.success(stockAlerts);
+    public R<List<InventoryAlertVo>> getInventoryAlert() {
+        List<InventoryAlertVo> inventoryAlert = dataAnalyticsService.getInventoryAlert();
+        return R.success(inventoryAlert);
     }
 }

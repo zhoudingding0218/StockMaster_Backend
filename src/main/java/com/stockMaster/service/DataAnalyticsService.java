@@ -3,7 +3,7 @@ package com.stockMaster.service;
 import com.stockMaster.dto.DateDto;
 import com.stockMaster.dto.SalesForecastQuery;
 import com.stockMaster.dto.SalesTrendQuery;
-import com.stockMaster.entity.StockAlert;
+import com.stockMaster.vo.InventoryAlertVo;
 import com.stockMaster.vo.OverviewVo;
 import com.stockMaster.vo.SalesTrendVo;
 import com.stockMaster.vo.TopSellingVo;
@@ -20,6 +20,6 @@ public interface DataAnalyticsService {
 
     SalesTrendVo getSalesForecast(SalesForecastQuery salesForecastQuery);
 
-    List<StockAlert> getInventoryAlert();
+    List<InventoryAlertVo> getInventoryAlert();
 
 }
