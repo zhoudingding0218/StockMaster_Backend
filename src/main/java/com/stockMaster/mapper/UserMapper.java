@@ -44,4 +44,7 @@ public interface UserMapper{
     @Delete("delete from user where email=#{email}")
     void delteByEmail(String email);
 
+    @Select("select role_name from user_role left join role on user_role.role_id = role.id where user_role.user_id=#{userId}")
+    String getRole(Long userId);
+
 }

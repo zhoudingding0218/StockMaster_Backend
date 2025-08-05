@@ -23,4 +23,6 @@ public interface UserService {
     void update(UserDto userDto);
 
     void deleteByEmail(String email);
+
+    String getRole();
 }

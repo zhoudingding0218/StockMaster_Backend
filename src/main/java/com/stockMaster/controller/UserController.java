@@ -78,4 +78,10 @@ public class UserController {
         return R.success("用户删除成功");
     }
 
+    @GetMapping("/role")
+    public R<String> getRole(){
+        String roleName = userService.getRole();
+        return R.success(roleName);
+    }
+
 }

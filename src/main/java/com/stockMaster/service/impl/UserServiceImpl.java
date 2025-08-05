@@ -145,4 +145,10 @@ public class UserServiceImpl implements UserService {
         userMapper.delteByEmail(email);
     }
 
+    @Override
+    public String getRole() {
+        Long userId = BaseContext.getCurrentId();
+        return userMapper.getRole(userId);
+    }
+
 }
