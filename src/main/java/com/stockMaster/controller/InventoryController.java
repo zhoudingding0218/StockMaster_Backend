@@ -44,4 +44,10 @@ public class InventoryController {
         PageResult pageResult =  inventoryService.getTransactionList(inventoryTransactionDto);
         return R.success(pageResult);
     }
+
+    @GetMapping("/skuCode/{skuCode}")
+    public R<Inventory> getInventoryBySkuCode(@PathVariable String skuCode) {
+        Inventory inventory = inventoryService.getBySkuCode(skuCode);
+        return R.success(inventory);
+    }
 }

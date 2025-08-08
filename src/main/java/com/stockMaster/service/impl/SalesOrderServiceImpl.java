@@ -4,15 +4,18 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.stockMaster.common.BaseContext;
 import com.stockMaster.common.PageResult;
+import com.stockMaster.dto.InventoryTransactionDto;
 import com.stockMaster.dto.ProductDto;
 import com.stockMaster.dto.SalesOrderDto;
 import com.stockMaster.dto.SalesOrderQuery;
 import com.stockMaster.entity.Product;
 import com.stockMaster.entity.SalesOrder;
 import com.stockMaster.entity.SalesOrderDetail;
+import com.stockMaster.mapper.InventoryMapper;
 import com.stockMaster.mapper.ProductMapper;
 import com.stockMaster.mapper.SalesOrderDetailMapper;
 import com.stockMaster.mapper.SalesOrderMapper;
+import com.stockMaster.service.InventoryService;
 import com.stockMaster.service.SalesOrderService;
 import com.stockMaster.vo.ProductVo;
 import com.stockMaster.vo.SalesOrderVo;
@@ -24,10 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -41,6 +41,12 @@ public class SalesOrderServiceImpl implements SalesOrderService {
 
     @Autowired
     private SalesOrderDetailMapper salesOrderDetailMapper;
+
+    @Autowired
+    private InventoryMapper inventoryMapper;
+
+    @Autowired
+    private InventoryService inventoryService;
 
     @Transactional
     @Override
@@ -56,12 +62,12 @@ public class SalesOrderServiceImpl implements SalesOrderService {
             quantity += num;
 
             Product product = productMapper.getBySkuCode(sku_code);
-            BigDecimal price = product.getPrice();
             SalesOrderDetail detail = new SalesOrderDetail();
             BeanUtils.copyProperties(product,detail);
             detail.setQuantity(num);
             detail.setProductId(product.getId());
             detail.setId(null);
+            detail.setProductType(product.getType());
             detail.setCreateTime(LocalDateTime.now());
 
             BigDecimal amount = product.getPrice().multiply(BigDecimal.valueOf(num));
@@ -79,8 +85,21 @@ public class SalesOrderServiceImpl implements SalesOrderService {
         salesOrderMapper.insert(salesOrder);
         productList.forEach(item->{
             item.setSalesOrderId(salesOrder.getId());
+            List<String> sku_code = Arrays.asList(item.getSkuCode().split("-"));
+            // 减少库存
+            InventoryTransactionDto inventoryDecrease = InventoryTransactionDto.builder()
+                    .salesOrderId(salesOrder.getId())
+                    .inventoryId(inventoryMapper.getBySkuCode(item.getSkuCode()).getId())
+                    .number(sku_code.get(0))
+                    .color(sku_code.get(1))
+                    .size(sku_code.get(2))
+                    .stock(item.getQuantity())
+                    .type(4)
+                    .build();
+            inventoryService.saveTransaction(inventoryDecrease);
         });
         salesOrderDetailMapper.insertBatch(productList);
+
     }
 
     @Override

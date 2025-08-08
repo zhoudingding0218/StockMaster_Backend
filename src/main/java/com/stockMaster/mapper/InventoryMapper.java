@@ -33,4 +33,7 @@ public interface InventoryMapper {
 
     @Select("select * from inventory")
     List<Inventory> getAllInventory();
+
+    @Select("select * from inventory where sku_code=#{skuCode}")
+    Inventory getBySkuCode(String skuCode);
 }

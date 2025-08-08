@@ -53,8 +53,13 @@ public class InventoryServiceImpl implements InventoryService {
         // 添加库存交易后修改库存量
         Inventory inventory = inventoryMapper.getById(inventoryTransactionDto.getInventoryId());
         Integer stock = inventory.getStock();
-        if (inventoryTransactionDto.getType()==0) {
+        Integer type = inventoryTransactionDto.getType();
+        if (type==0 || type==1 || type==5 ) {
+            // Purchase Receipt + Return from Customer
             stock+=inventoryTransactionDto.getStock();
+        } else if (type==2 || type == 3 || type == 4 || type==6 ) {
+            // Return to Supplier + Scrap + Sales Shipment
+            stock-=inventoryTransactionDto.getStock();
         }
         inventory.setStock(stock);
         inventoryMapper.update(inventory);
@@ -67,5 +72,10 @@ public class InventoryServiceImpl implements InventoryService {
         Long total = pageInfo.getTotal();
         List<InventoryTransactionVo> records = pageInfo.getResult();
         return new PageResult(total,records);
+    }
+
+    @Override
+    public Inventory getBySkuCode(String skuCode) {
+        return inventoryMapper.getBySkuCode(skuCode);
     }
 }

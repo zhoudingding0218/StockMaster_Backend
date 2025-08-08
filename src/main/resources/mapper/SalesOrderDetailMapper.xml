@@ -4,10 +4,10 @@
 <mapper namespace="com.stockMaster.mapper.SalesOrderDetailMapper">
 
     <insert id="insertBatch">
-        insert into sales_order_detail (sales_order_id,product_id, quantity, price, sku_code)
+        insert into sales_order_detail (sales_order_id,product_id,product_type,quantity, price, sku_code,create_time)
         values
         <foreach collection="list" item="item" separator=",">
-            (#{item.salesOrderId}, #{item.productId}, #{item.quantity}, #{item.price}, #{item.skuCode})
+            (#{item.salesOrderId}, #{item.productId}, #{item.productType}, #{item.quantity}, #{item.price}, #{item.skuCode},#{item.createTime})
         </foreach>
     </insert>
 

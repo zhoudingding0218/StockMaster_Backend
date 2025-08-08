@@ -15,4 +15,6 @@ public interface InventoryService {
     void saveTransaction(InventoryTransactionDto inventoryTransactionDto);
 
     PageResult getTransactionList(InventoryTransactionQuery inventoryTransactionQuery);
+
+    Inventory getBySkuCode(String skuCode);
 }
