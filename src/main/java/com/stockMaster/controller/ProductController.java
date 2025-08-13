@@ -35,7 +35,6 @@ public class ProductController {
 
     @GetMapping("/{productId}")
     public R<Product> getById(@PathVariable Long productId){
-        log.info(productId.toString());
         Product product = productService.getById(productId);
         return R.success(product);
     }
@@ -66,7 +65,6 @@ public class ProductController {
 
     @GetMapping("/allSkuCode")
     public R<List<Map<String,Object>>> getAllSkuCode(ProductInfoQuery productInfoQuery){
-        log.info("type:{}",productInfoQuery.getType());
         List<Map<String,Object>> skuList = productService.getAllSkuCode(productInfoQuery);
         return R.success(skuList);
     }

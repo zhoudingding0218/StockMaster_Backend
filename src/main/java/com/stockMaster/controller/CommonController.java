@@ -28,6 +28,11 @@ public class CommonController {
 
     private DateUtils dateUtils;
 
+    public CommonController(AliOssUtil aliOssUtil) {
+        this.aliOssUtil = aliOssUtil;
+    }
+
+
     @PostMapping("/upload")
     public R<String> upload(MultipartFile file) {
         try {

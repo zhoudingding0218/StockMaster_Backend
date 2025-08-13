@@ -73,7 +73,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{email}")
-    public R<String> update(@PathVariable String email){
+    public R<String> delete(@PathVariable String email){
         userService.deleteByEmail(email);
         return R.success("用户删除成功");
     }
