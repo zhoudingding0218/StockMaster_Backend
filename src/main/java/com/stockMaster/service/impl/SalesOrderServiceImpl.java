@@ -5,7 +5,6 @@ import com.github.pagehelper.PageHelper;
 import com.stockMaster.common.BaseContext;
 import com.stockMaster.common.PageResult;
 import com.stockMaster.dto.InventoryTransactionDto;
-import com.stockMaster.dto.ProductDto;
 import com.stockMaster.dto.SalesOrderDto;
 import com.stockMaster.dto.SalesOrderQuery;
 import com.stockMaster.entity.Product;
@@ -140,6 +139,24 @@ public class SalesOrderServiceImpl implements SalesOrderService {
     public void updateStatus(Integer status, Long id) {
         SalesOrder salesOrder = salesOrderMapper.getById(id);
         salesOrder.setStatus(status);
+        // if status is cancel, the stock need to update
+        if(status==2){
+            List<SalesOrderDetail> salesOrderDetails = salesOrderDetailMapper.detailList(id);
+            salesOrderDetails.forEach(item->{
+                List<String> sku_code = Arrays.asList(item.getSkuCode().split("-"));
+                // increase
+                InventoryTransactionDto inventoryIncrease = InventoryTransactionDto.builder()
+                        .salesOrderId(item.getSalesOrderId())
+                        .inventoryId(inventoryMapper.getBySkuCode(item.getSkuCode()).getId())
+                        .number(sku_code.get(0))
+                        .color(sku_code.get(1))
+                        .size(sku_code.get(2))
+                        .stock(item.getQuantity())
+                        .type(7)
+                        .build();
+                inventoryService.saveTransaction(inventoryIncrease);
+            });
+        }
         salesOrderMapper.update(salesOrder);
     }
 }

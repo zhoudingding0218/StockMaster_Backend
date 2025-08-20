@@ -18,16 +18,16 @@ public interface DataAnalyticsMapper {
     @Select("select count(distinct sales_order_id) from sales_order_detail where DATE(create_time)=#{date}")
     Integer getOrders(String date);
 
-    @Select("select sum(quantity) from sales_order_detail where DATE(create_time)=#{date}")
+    @Select("select sum(quantity) from sales_order where status=1 and DATE(create_time)=#{date}")
     Integer getSales(String date);
 
-    @Select("select sum(quantity) from sales_order_detail where DATE(create_time) between #{start} and #{end}")
+    @Select("select sum(quantity) from sales_order where status=1 and DATE(create_time) between #{start} and #{end}")
     Integer getSalesRange(String start,String end);
 
-    @Select("select sum(total_amount) from sales_order where DATE(create_time)=#{date}")
+    @Select("select sum(total_amount) from sales_order where DATE(create_time)=#{date} and status=1")
     BigDecimal getSalesAmount(String date);
 
-    @Select("select sum(total_amount) from sales_order where DATE(create_time) between #{start} and #{end}")
+    @Select("select sum(total_amount) from sales_order where status=1 and DATE(create_time) between #{start} and #{end}")
     BigDecimal getSalesAmountRange(String start,String end);
 
     @Select("select count(distinct id) from sales_order where DATE(create_time)=#{date} and status=0")

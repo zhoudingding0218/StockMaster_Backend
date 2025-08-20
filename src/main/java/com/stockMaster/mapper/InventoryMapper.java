@@ -12,6 +12,7 @@ import com.stockMaster.vo.InventoryTransactionVo;
 import com.stockMaster.vo.InventoryVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -36,4 +37,10 @@ public interface InventoryMapper {
 
     @Select("select * from inventory where sku_code=#{skuCode}")
     Inventory getBySkuCode(String skuCode);
+
+    @Select("select * from inventory where product_id=#{productId}")
+    Inventory getByProductId(Long productId);
+
+    @Update("update inventory_transaction set sku_code=#{skuCode} where inventory_id=#{inventoryId}")
+    void updateSkuCodeByInventoryId(Long inventoryId, String skuCode);
 }

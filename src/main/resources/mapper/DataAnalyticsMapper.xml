@@ -3,14 +3,16 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.stockMaster.mapper.DataAnalyticsMapper">
     <select id="getTopSellingRank" resultType="com.stockMaster.vo.TopSellingVo">
-        select sku_code,sum(quantity) as sales
+        select sku_code,sum(sales_order_detail.quantity) as sales
         from sales_order_detail
+        left join sales_order on sales_order_detail.sales_order_id = sales_order.id
         <where>
+            sales_order.status=1
             <if test="start!=null and end !=null ">
-                and DATE(create_time) between #{start} and #{end}
+                and DATE(sales_order_detail.create_time) between #{start} and #{end}
             </if>
         </where>
-        group by sku_code
+        group by sales_order_detail.sku_code
         order by sales desc
         limit 5
     </select>

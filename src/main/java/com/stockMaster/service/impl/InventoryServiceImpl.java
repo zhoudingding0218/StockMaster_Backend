@@ -54,7 +54,7 @@ public class InventoryServiceImpl implements InventoryService {
         Inventory inventory = inventoryMapper.getById(inventoryTransactionDto.getInventoryId());
         Integer stock = inventory.getStock();
         Integer type = inventoryTransactionDto.getType();
-        if (type==0 || type==1 || type==5 ) {
+        if (type==0 || type==1 || type==5 || type==7) {
             // Purchase Receipt + Return from Customer
             stock+=inventoryTransactionDto.getStock();
         } else if (type==2 || type == 3 || type == 4 || type==6 ) {

@@ -19,7 +19,7 @@ public class InventoryTransactionVo implements Serializable {
 
     private LocalDateTime createTime;
 
-    private Integer type;
+    private String name;
 
     private Integer stock;
 

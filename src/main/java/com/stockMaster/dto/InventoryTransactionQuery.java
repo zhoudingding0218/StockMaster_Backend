@@ -13,7 +13,7 @@ public class InventoryTransactionQuery implements Serializable {
 
     private String type;
 
-    private Long userId;
+    private Long operator;
 
     private Long inventoryId;
 

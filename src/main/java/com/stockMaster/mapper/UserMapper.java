@@ -26,8 +26,8 @@ public interface UserMapper{
     @Select("select * from user where id = #{userId}")
     User getByUserId(Long userId);
 
-    @Select("select * from user")
-    List<User> getUserList();
+    @Select("select email from user")
+    List<String> getAllUserList();
 
     @AutoFill(value = OperationType.INSERT)
     void insert(User user);

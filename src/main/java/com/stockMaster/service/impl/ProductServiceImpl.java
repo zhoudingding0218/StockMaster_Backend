@@ -6,6 +6,7 @@ import com.stockMaster.common.PageResult;
 import com.stockMaster.dto.ProductInfoQuery;
 import com.stockMaster.dto.ProductQuery;
 import com.stockMaster.entity.Inventory;
+import com.stockMaster.entity.InventoryTransaction;
 import com.stockMaster.entity.Product;
 import com.stockMaster.mapper.InventoryMapper;
 import com.stockMaster.mapper.ProductMapper;
@@ -63,7 +64,25 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void update(Product product) {
+        // update sku_code
+        String productNumber = product.getProductNumber();
+        String productColor = product.getColor();
+        String productSize = product.getSize();
+        // sku_code like A9238-yellow-S
+        String sku_code = productNumber+"-"+productColor+"-"+productSize;
+        product.setSkuCode(sku_code);
         productMapper.update(product);
+
+        // update the sku_code in Inventory
+        Long productId = product.getId();
+        Inventory inventory = inventoryMapper.getByProductId(productId);
+        inventory.setSkuCode(sku_code);
+        inventoryMapper.update(inventory);
+
+        // update the sku_code in InventoryTransaction
+        Long inventoryId = inventory.getId();
+        inventoryMapper.updateSkuCodeByInventoryId(inventoryId,sku_code);
+
     }
 
     @Override

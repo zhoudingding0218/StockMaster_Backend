@@ -7,8 +7,8 @@
         from inventory
         left join product on inventory.sku_code = product.sku_code
         <where>
-            <if test="productNumber!=null">
-                and inventory.product_number = #{productNumber}
+            <if test="productNumber!=null and productNumber!='' ">
+                and product.product_number = #{productNumber}
             </if>
             <if test="color!=null and color != '' ">
                 and product.color = #{color}
@@ -34,6 +34,7 @@
         update inventory
         <set>
             <if test="stock!=null">stock=#{stock},</if>
+            <if test="skuCode!=null">sku_code=#{skuCode},</if>
         </set>
         where id = #{id}
     </update>
@@ -42,9 +43,11 @@
         select *
         from inventory_transaction
         left join user on inventory_transaction.create_user = user.id
+        left join Configuration on inventory_transaction.type = Configuration.relate_id
         <where>
-            <if test="userId!=null  and userId != ''">
-                and inventory_transaction.create_user = #{userId}
+            Configuration.type = 'transaction_type'
+            <if test="operator!=null and operator != ''">
+                and inventory_transaction.create_user = #{operator}
             </if>
             <if test="type!=null  and type != ''">
                 and inventory_transaction.type = #{type}
