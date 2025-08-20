@@ -55,4 +55,11 @@ public class DataAnalyticsController {
         List<InventoryAlertVo> inventoryAlert = dataAnalyticsService.getInventoryAlert();
         return R.success(inventoryAlert);
     }
+
+    @GetMapping("/sendEmail")
+    public R<String> sendInventoryAlert() {
+        dataAnalyticsService.sendInventoryAlert();
+        return R.success("send email successfully!");
+    }
+
 }

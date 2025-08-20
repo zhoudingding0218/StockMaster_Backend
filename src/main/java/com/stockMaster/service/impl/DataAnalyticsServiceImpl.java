@@ -4,9 +4,12 @@ import com.stockMaster.dto.DateDto;
 import com.stockMaster.dto.SalesForecastQuery;
 import com.stockMaster.dto.SalesTrendQuery;
 import com.stockMaster.entity.Inventory;
+import com.stockMaster.mapper.ConfigurationMapper;
 import com.stockMaster.mapper.DataAnalyticsMapper;
 import com.stockMaster.mapper.InventoryMapper;
+import com.stockMaster.service.ConfigurationService;
 import com.stockMaster.service.DataAnalyticsService;
+import com.stockMaster.service.EmailService;
 import com.stockMaster.utils.DateUtils;
 import com.stockMaster.vo.*;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +30,12 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
 
     @Autowired
     private InventoryMapper inventoryMapper;
+
+    @Autowired
+    private ConfigurationService configurationService;
+
+    @Autowired
+    private EmailService emailService;
 
     @Override
     public List<TopSellingVo> getTopSellingRank(DateDto dateDto) {
@@ -205,6 +214,37 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
             }
         }
         return result;
+    }
+
+    @Override
+    public void sendInventoryAlert() {
+        // get the receivers
+        List<ReceiverVo> receivers = configurationService.getReceiverList();
+        // get the inventory alert information
+        List<InventoryAlertVo> data = getInventoryAlert();
+        // create html content
+        StringBuilder html = new StringBuilder();
+        html.append("<p>There is an inventory alert. Please check the product stock.</p><hr>");
+        html.append("<h4 style='text-align:center;'>Inventory Alert</h4>");
+        html.append("<table border='1' cellpadding='5' cellspacing='0' align='center' >");
+        html.append("<tr><th>Product</th><th>Current Stock</th><th>PredictedSales(7 days)</th><th>Stock Gap</th></tr>");
+
+        for (int i=0;i<data.size();i++) {
+            InventoryAlertVo row = data.get(i);
+            html.append("<tr>")
+                    .append("<td align='center'>").append(row.getSkuCode()).append("</td>")
+                    .append("<td align='center'>").append(row.getCurrentStock()).append("</td>")
+                    .append("<td align='center'>").append(row.getPredictedSales()).append("</td>")
+                    .append("<td align='center'>").append(row.getGap()).append("</td>")
+                    .append("</tr>");
+        }
+        html.append("</table>");
+
+        // send email
+        for(ReceiverVo receiver: receivers){
+            emailService.sendEMail(receiver.getName(),"Inventory Alert",html.toString());
+        }
+
     }
 
     public List<String> nextDays(Integer day,String date){

@@ -22,4 +22,6 @@ public interface DataAnalyticsService {
 
     List<InventoryAlertVo> getInventoryAlert();
 
+    void sendInventoryAlert();
+
 }
