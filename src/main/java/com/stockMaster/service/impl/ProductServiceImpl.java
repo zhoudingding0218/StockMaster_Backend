@@ -10,6 +10,7 @@ import com.stockMaster.entity.InventoryTransaction;
 import com.stockMaster.entity.Product;
 import com.stockMaster.mapper.InventoryMapper;
 import com.stockMaster.mapper.ProductMapper;
+import com.stockMaster.mapper.SalesOrderDetailMapper;
 import com.stockMaster.service.ProductService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -27,6 +28,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Autowired
     private InventoryMapper inventoryMapper;
+
+    @Autowired
+    private SalesOrderDetailMapper salesOrderDetailMapper;
 
     @Override
     public PageResult getProductList(ProductQuery productQuery) {
@@ -83,6 +87,8 @@ public class ProductServiceImpl implements ProductService {
         Long inventoryId = inventory.getId();
         inventoryMapper.updateSkuCodeByInventoryId(inventoryId,sku_code);
 
+        // update the sku_code in SalesOrderDetail
+        salesOrderDetailMapper.updateSkuCodeByProductId(sku_code,productId);
     }
 
     @Override
