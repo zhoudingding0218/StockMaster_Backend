@@ -18,11 +18,11 @@
     </select>
 
     <select id="getSalesForecast" resultType="java.lang.Integer">
-        SELECT sales_volume
+        SELECT sum(sales_volume)
         FROM (
             SELECT *,
-            ROW_NUMBER() OVER (PARTITION BY date,period ORDER BY create_time DESC) AS rn
-            FROM stockMaster.sales_forecast
+            ROW_NUMBER() OVER (PARTITION BY date,period,sku_code ORDER BY create_time DESC) AS rn
+            FROM sales_forecast
         ) t
         WHERE rn = 1
         <if test="type != null and type!= 'All'">

@@ -15,11 +15,11 @@ import java.util.Date;
 @Slf4j
 public class SalesForecasting {
 
-    RestTemplate restTemplate = new RestTemplate();
-    final String forecastServiceUrl = "localhost:8080";
+    static RestTemplate restTemplate = new RestTemplate();
+    static final String forecastServiceUrl = "http://127.0.0.1:5000/salesForecast";
 
     @Scheduled(cron = "0 0 0 * * ?")
-    public void triggerSalesForecast() {
+    public static void triggerSalesForecast() {
         try {
             ResponseEntity<String> response = restTemplate.getForEntity(forecastServiceUrl, String.class);
             if (response.getStatusCode() == HttpStatus.OK) {
