@@ -68,7 +68,7 @@ public class UserControllerTest {
     void testSaveUser() {
         UserDto userDto = new UserDto();
         R<String> result = userController.save(userDto);
-        assertEquals("用户添加成功", result.getData());
+        assertEquals("User added successfully", result.getData());
     }
 
     @Test
@@ -84,14 +84,14 @@ public class UserControllerTest {
     void testUpdateUserInfo() {
         UserDto user = new UserDto();
         R<String> result = userController.update(user);
-        assertEquals("用户信息修改成功", result.getData());
+        assertEquals("User updated successfully", result.getData());
     }
 
     @Test
     void testDelete() {
         String email = "dfhdbfh@outlook.com";
         R<String> result = userController.delete(email);
-        assertEquals("用户删除成功", result.getData());
+        assertEquals("User delete successfully", result.getData());
     }
 
     @Test

@@ -40,6 +40,7 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
     @Override
     public List<TopSellingVo> getTopSellingRank(DateDto dateDto) {
         List<TopSellingVo> list = dataAnalyticsMapper.getTopSellingRank(dateDto);
+        // set rank number
         for(int i=0;i<list.size();i++){
             TopSellingVo topSellingVo = list.get(i);
             topSellingVo.setRank(i+1);
@@ -52,11 +53,15 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
     public OverviewVo overview(String date) {
         Integer orders = dataAnalyticsMapper.getOrders(date);
         Integer sales = dataAnalyticsMapper.getSales(date);
+        if(sales==null) {
+            sales = 0;
+        }
         Integer lowStock = getInventoryAlert().size();
         Integer pendingOrders = dataAnalyticsMapper.getPendingOrders(date);
         Integer canceledOrders = dataAnalyticsMapper.getCanceledOrders(date);
         Integer completedOrdersOrders = dataAnalyticsMapper.getCompletedOrders(date);
 
+        // Set the time list for the horizontal axis of the sales trend
         Map<String,Object> salesTrend = new HashMap<>();
         List<String> dayList = new ArrayList<>();
         DateVo weekRange = DateUtils.getWeekRange(LocalDate.parse(date));
@@ -69,6 +74,7 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
         }
         salesTrend.put("xAxis",dayList);
 
+        // Get the corresponding sales volume based on the time on the horizontal axis
         List<Integer> salesY = new ArrayList<>();
         List<BigDecimal> salesAmount = new ArrayList<>();
         for(int i=0;i<dayList.size();i++){
@@ -86,6 +92,7 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
         salesTrend.put("sales",salesY);
         salesTrend.put("salesAmount",salesAmount);
 
+        // get the top-selling rank
         DateDto dateDto = new DateDto();
         dateDto.setStart(start.toString());
         dateDto.setEnd(end.toString());
@@ -198,9 +205,9 @@ public class DataAnalyticsServiceImpl implements DataAnalyticsService {
     @Override
     public List<InventoryAlertVo> getInventoryAlert() {
         List<InventoryAlertVo> result = new ArrayList<>();
-        // 获取当前的库存
+        // get current stock
         List<Inventory> inventories = inventoryMapper.getAllInventory();
-        // 计算未来7天内的销量
+        // Calculate sales for the next 7 days
         String currentDate = String.valueOf(LocalDate.now());
         String end = String.valueOf(LocalDate.now().plusDays(7));
         for(int i=0;i<inventories.size();i++){

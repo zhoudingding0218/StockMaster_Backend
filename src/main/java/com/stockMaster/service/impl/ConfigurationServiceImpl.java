@@ -35,6 +35,7 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     public List<ReceiverVo> getReceiverList() {
         List<Configuration> receivers = configurationMapper.getConfigurationList("receiver");
         List<ReceiverVo> result = new ArrayList<>();
+        // return the receiver with username, configuration table only save receiver email
         for(int i=0;i<receivers.size();i++){
             Configuration receiver = receivers.get(i);
             ReceiverVo receiverVo = new ReceiverVo();
@@ -66,6 +67,7 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     public void addConfiguration(Configuration configuration) {
         String type = configuration.getType();
         if(type.equals("transaction_type")) {
+            // generate inventory transaction type code
             Integer transactionTypeCode = configurationMapper.getTransactionCode();
             int relateId = transactionTypeCode+1;
             configuration.setRelateId(relateId);

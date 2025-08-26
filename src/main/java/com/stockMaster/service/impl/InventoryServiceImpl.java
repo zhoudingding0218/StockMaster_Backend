@@ -50,7 +50,7 @@ public class InventoryServiceImpl implements InventoryService {
         transaction.setCreateUser(BaseContext.getCurrentId());
         inventoryMapper.insertTransaction(transaction);
 
-        // 添加库存交易后修改库存量
+        // Modify inventory after adding inventory transactions
         Inventory inventory = inventoryMapper.getById(inventoryTransactionDto.getInventoryId());
         Integer stock = inventory.getStock();
         Integer type = inventoryTransactionDto.getType();

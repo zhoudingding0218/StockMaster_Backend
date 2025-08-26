@@ -9,7 +9,7 @@ import org.springframework.web.client.RestTemplate;
 import java.util.Date;
 
 /**
- * 自定义定时任务类
+ * scheduled task
  */
 @Component
 @Slf4j

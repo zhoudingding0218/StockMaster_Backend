@@ -39,7 +39,7 @@ public class CustomerControllerTest {
         customer.setName("Alice");
         customer.setType(0);
         R<String> result = customerController.save(customer);
-        assertEquals("客户添加成功", result.getData());
+        assertEquals("Customer added successfully", result.getData());
     }
 
     @Test
@@ -65,7 +65,7 @@ public class CustomerControllerTest {
         Customer mockCustomer = new Customer();
         mockCustomer.setId(1L);
         R<String> result = customerController.update(mockCustomer);
-        assertEquals("客户信息修改成功",result.getData());
+        assertEquals("Customer updated successfully",result.getData());
     }
 
     @Test

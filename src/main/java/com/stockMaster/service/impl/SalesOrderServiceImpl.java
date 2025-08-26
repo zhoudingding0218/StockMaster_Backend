@@ -54,6 +54,7 @@ public class SalesOrderServiceImpl implements SalesOrderService {
         Integer quantity = 0;
         BigDecimal totalAmount = BigDecimal.ZERO;
         List<SalesOrderDetail> productList = new ArrayList<>();
+        // set product information and add to the list
         for(int i=0; i<salesOrderDto.getProductList().size();i++) {
             Map<String, Object> item = salesOrderDto.getProductList().get(i);
             String sku_code = item.get("number") + "-" + item.get("color") + "-" + item.get("size");
@@ -74,6 +75,7 @@ public class SalesOrderServiceImpl implements SalesOrderService {
 
             productList.add(detail);
         }
+        // create sales order object
         SalesOrder salesOrder = new SalesOrder();
         salesOrder.setCustomerId(customerId);
         salesOrder.setStatus(0);
@@ -83,9 +85,10 @@ public class SalesOrderServiceImpl implements SalesOrderService {
         salesOrder.setCreateUser(BaseContext.getCurrentId());
         salesOrderMapper.insert(salesOrder);
         productList.forEach(item->{
+            // set saleOrderId for salesOrder detail
             item.setSalesOrderId(salesOrder.getId());
             List<String> sku_code = Arrays.asList(item.getSkuCode().split("-"));
-            // 减少库存
+            // reduce the stock of each product
             InventoryTransactionDto inventoryDecrease = InventoryTransactionDto.builder()
                     .salesOrderId(salesOrder.getId())
                     .inventoryId(inventoryMapper.getBySkuCode(item.getSkuCode()).getId())

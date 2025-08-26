@@ -8,18 +8,19 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import java.sql.SQLIntegrityConstraintViolationException;
 
-
+// only applies to classes labeled with @ RestController or @ Controller
 @ControllerAdvice(annotations = {RestController.class, Controller.class})
 @ResponseBody
 @Slf4j
 public class GlobalExceptionHandler {
 
+    // Handle SQL duplicate entry error
     @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
     public R<String> exceptionHandler(SQLIntegrityConstraintViolationException ex){
 
         if(ex.getMessage().contains("Duplicate entry")){
             String[] split = ex.getMessage().split(" ");
-            String msg = split[2] + "already exists";
+            String msg = split[2] + " already exists";
             return R.error(msg);
         }
 
@@ -27,6 +28,7 @@ public class GlobalExceptionHandler {
     }
 
 
+    // Handle custom application exception
     @ExceptionHandler(CustomException.class)
     public R<String> exceptionHandler(CustomException ex){
         return R.error(ex.getMessage());

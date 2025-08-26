@@ -21,36 +21,42 @@ public class CustomerController {
     @Autowired
     private CustomerService customerService;
 
+    // save customer
     @PostMapping()
     public R<String> save(@RequestBody Customer customer){
         customerService.save(customer);
-        return R.success("客户添加成功");
+        return R.success("Customer added successfully");
     }
 
+    // get customer list
     @GetMapping("/list")
     public R<PageResult> getCustomerList(CustomerQuery customerQuery){
         PageResult pageInfo = customerService.getCustomerList(customerQuery);
         return R.success(pageInfo);
     }
 
+    // get customer information depend on customerId
     @GetMapping("/{customerId}")
     public R<Customer> getCustomerInfo(@PathVariable Long customerId){
         Customer customer = customerService.getById(customerId);
         return R.success(customer);
     }
 
+    // update customer information
     @PutMapping()
     public R<String> update(@RequestBody Customer customer){
         customerService.update(customer);
-        return R.success("客户信息修改成功");
+        return R.success("Customer updated successfully");
     }
 
+    // get All customer name
     @GetMapping("/all")
     public R<List<CustomerVo>> getAllCustomer(){
         List<CustomerVo> customerList = customerService.getAll();
         return R.success(customerList);
     }
 
+    // get the order list of customer
     @GetMapping("/order/{customerId}")
     public R<List<SalesOrder>> getAllOrderOfCustomer(@PathVariable Long customerId){
         List<SalesOrder> salesOrderList = customerService.getAllOrderOfCustomer(customerId);

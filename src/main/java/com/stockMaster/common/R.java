@@ -4,6 +4,9 @@ import lombok.Data;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Encapsulates API response data, consistent with frontend interface specifications
+ * */
 @Data
 public class R<T> {
 

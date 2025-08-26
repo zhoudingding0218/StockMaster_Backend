@@ -49,7 +49,7 @@ public class ProductControllerTest {
     void testSaveProduct() {
         Product product = new Product();
         R<String> result = productController.save(product);
-        assertEquals("产品上传成功", result.getData());
+        assertEquals("Product added successfully", result.getData());
     }
 
     @Test
@@ -65,13 +65,13 @@ public class ProductControllerTest {
     void testUpdate() {
         Product product = new Product();
         R<String> result = productController.update(product);
-        assertEquals("产品修改成功", result.getData());
+        assertEquals("Product updated successfully", result.getData());
     }
 
     @Test
     void testDelete() {
         R<String> result = productController.delete(1L);
-        assertEquals("产品删除成功", result.getData());
+        assertEquals("Product delete successfully", result.getData());
     }
 
     @Test
@@ -79,7 +79,7 @@ public class ProductControllerTest {
         Product product = new Product();
         product.setId(1L);
         R<String> result = productController.updateStatus(0,product.getId());
-        assertEquals("产品状态修改成功", result.getData());
+        assertEquals("Product status updated successfully", result.getData());
     }
 
     @Test

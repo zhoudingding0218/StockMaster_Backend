@@ -27,6 +27,7 @@ public class EmailServiceImpl implements EmailService {
             helper.setFrom(emailProperties.getUsername());
             helper.setTo(to);
             helper.setSubject(subject);
+            // allow html
             helper.setText(text, true);
 
             mailSender.send(message);

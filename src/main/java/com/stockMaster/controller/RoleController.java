@@ -22,12 +22,14 @@ public class RoleController {
     @Autowired
     private RoleService roleService;
 
+    // get role list
     @GetMapping("/list")
     public R<List<Role>> getRoleList() {
         List<Role> roleList = roleService.getRoleList();
         return R.success(roleList);
     }
 
+    // get the permissions of role
     @GetMapping("/permission/{roleId}")
     public R<List<Permission>> getPermissionByRole(@PathVariable Long roleId) {
         List<Permission> permissionList = roleService.getPermissionList(roleId);

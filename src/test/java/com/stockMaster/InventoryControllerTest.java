@@ -50,7 +50,7 @@ public class InventoryControllerTest {
     void testSaveTransaction() {
         InventoryTransactionDto inventoryTransaction = InventoryTransactionDto.builder().inventoryId(1L).build();
         R<String> result = inventoryController.saveTransaction(inventoryTransaction);
-        assertEquals("库存交易记录保存成功", result.getData());
+        assertEquals("Inventory transaction records saved successfully", result.getData());
     }
 
     @Test

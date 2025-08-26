@@ -53,7 +53,7 @@ public class InventoryServiceTest {
         inventory.setId(1L);
         inventory.setStock(10);
 
-        // 模拟 BaseContext.getCurrentId()
+        // simulate BaseContext.getCurrentId()
         BaseContext.setCurrentId(99L);
     }
 

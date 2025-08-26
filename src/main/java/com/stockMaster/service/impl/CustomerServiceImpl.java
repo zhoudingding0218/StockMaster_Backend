@@ -25,6 +25,7 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public void save(Customer customer) {
+        // set create time
         customer.setCreateTime(LocalDateTime.now());
         customerMapper.insert(customer);
     }
@@ -35,11 +36,12 @@ public class CustomerServiceImpl implements CustomerService {
         Page<CustomerInfoVo> pageInfo = customerMapper.pageQuery(customerQuery);
         long total = pageInfo.getTotal();
         List<CustomerInfoVo> records = pageInfo.getResult();
-        // 计算订单数和订单总额
+        // Calculate the number and total amount of orders
         records.forEach(customer->{
             Integer totalOrders = customerMapper.getOrderByCustomer(customer.getId());
             BigDecimal totalSpend = customerMapper.getAmountByCustomer(customer.getId());
             if(totalSpend==null) {
+                // if customer no order, then display 0
                 customer.setTotalSpend(BigDecimal.valueOf(0));
             } else {
                 customer.setTotalSpend(totalSpend);

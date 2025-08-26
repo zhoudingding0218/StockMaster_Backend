@@ -8,6 +8,9 @@ import org.springframework.mail.javamail.JavaMailSenderImpl;
 
 import java.util.Properties;
 
+/**
+ * Email sending configuration
+ * */
 @Configuration
 public class MailConfig {
 

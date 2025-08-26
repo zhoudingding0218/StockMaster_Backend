@@ -1,5 +1,10 @@
 package com.stockMaster.common;
 
+
+/**
+ * set userId depend on the thread
+ * */
+
 public class BaseContext {
     private static ThreadLocal<Long> threadLocal = new ThreadLocal<>();
 

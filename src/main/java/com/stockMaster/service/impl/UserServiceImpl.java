@@ -47,22 +47,22 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User login(UserLogin userLogin) {
-        // 密码加密处理
+        // get the password and encrypt
         String password = userLogin.getPassword();
         password = DigestUtils.md5DigestAsHex(password.getBytes());
-        // 根据用户邮箱查询数据库
+        // get user depend on user email
         User user = userMapper.getByUserEmail(userLogin.getEmail());
-        // 没有查询到就返回登录失败
+        // if user not exists
         if(user==null){
-            throw new CustomException("账号不存在");
+            throw new CustomException("This user is not exists");
         }
-        // 查询到就比对密码,密码不一致返回登录失败
+        // check password
         if(!user.getPassword().equals(password)){
-            throw new CustomException("密码错误");
+            throw new CustomException("Password error");
         }
-        // 查看员工状态，禁用就返回失败
+        // check user status
         if(user.getStatus()==0){
-            throw new CustomException("账号已禁用");
+            throw new CustomException("This user is Unavailable");
         }
         return user;
     }

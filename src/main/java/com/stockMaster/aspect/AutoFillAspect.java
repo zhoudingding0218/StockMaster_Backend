@@ -5,7 +5,6 @@ import com.stockMaster.common.BaseContext;
 import com.stockMaster.enumeration.OperationType;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
@@ -17,7 +16,7 @@ import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 
 /**
- * 自定义切面类，实现公共字段自动填充处理逻辑
+ * Implement specific logic for automatic filling of common fields
  * */
 
 @Aspect
@@ -25,28 +24,28 @@ import java.time.LocalDateTime;
 @Slf4j
 public class AutoFillAspect {
 
-    // 拦截mapper下的任意带有AutoFill注解的方法
+    // Intercept any method with AutoFill annotation under the mapper
     @Pointcut("execution(* com.stockMaster.mapper.*.*(..)) && @annotation(com.stockMaster.annotation.AutoFill)")
     public void autoFillPointCut(){}
 
     @Before("autoFillPointCut()")
     public void autoFill(JoinPoint joinPoint) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-        log.info("开始进行公共字段自动填充...");
+        log.info("Start automatic filling of public fields...");
 
-        // 获取当前被拦截的方法上的数据库操作类型
+        // Retrieve the database operation type on the currently intercepted method
         MethodSignature signature = (MethodSignature)joinPoint.getSignature();
         AutoFill autoFill = signature.getMethod().getAnnotation(AutoFill.class);
         OperationType type = autoFill.value();
-        // 获取entity
+        // Get entity
         Object[] args = joinPoint.getArgs();
         if(args==null || args.length==0){
             return;
         }
         Object entity = args[0];
-        // 准备赋值的数据
+        // Prepare data for assignment
         LocalDateTime now = LocalDateTime.now();
         Long currentId = BaseContext.getCurrentId();
-        // 根据操作类型来赋值
+        // Assign values based on the type of operation
         if(type==OperationType.INSERT){
             Method setCreateTime= entity.getClass().getDeclaredMethod("setCreateTime",LocalDateTime.class);
             Method setCreateUser= entity.getClass().getDeclaredMethod("setCreateUser",Long.class);

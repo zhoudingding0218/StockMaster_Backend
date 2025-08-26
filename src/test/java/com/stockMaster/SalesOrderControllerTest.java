@@ -33,7 +33,7 @@ public class SalesOrderControllerTest {
     void testSaveSalesOrder() {
         SalesOrderDto salesOrderDto = new SalesOrderDto();
         R<String> result = salesOrderController.save(salesOrderDto);
-        assertEquals("销售订单创建成功", result.getData());
+        assertEquals("Sales Order added successfully", result.getData());
     }
 
     @Test
@@ -59,6 +59,6 @@ public class SalesOrderControllerTest {
         SalesOrder salesOrder = new SalesOrder();
         salesOrder.setId(1L);
         R<String> result = salesOrderController.updateStatus(0,salesOrder.getId());
-        assertEquals("订单状态修改成功", result.getData());
+        assertEquals("Sales Order status updated successfully", result.getData());
     }
 }

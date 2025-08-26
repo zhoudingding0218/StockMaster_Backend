@@ -26,36 +26,42 @@ public class DataAnalyticsController {
     @Autowired
     private DataAnalyticsService dataAnalyticsService;
 
+    // get top-selling rank
     @GetMapping("/topSellingRank")
     public R<List<TopSellingVo>> getTopSellingRank(DateDto dateDto){
         List<TopSellingVo> list = dataAnalyticsService.getTopSellingRank(dateDto);
         return R.success(list);
     }
 
+    // get overview data
     @GetMapping("/overview/{date}")
     public R<OverviewVo> overview(@PathVariable String date){
         OverviewVo report = dataAnalyticsService.overview(date);
         return R.success(report);
     }
 
+    // get sales trend
     @GetMapping("/salesTrend")
     public R<SalesTrendVo> getSalesTrend(SalesTrendQuery salesTrendQuery) {
         SalesTrendVo salesTrendVo = dataAnalyticsService.getSalesTrend(salesTrendQuery);
         return R.success(salesTrendVo);
     }
 
+    // get sales forecast data
     @GetMapping("/salesForecast")
     public R<SalesTrendVo> getSalesForecast(SalesForecastQuery salesForecastQuery) {
         SalesTrendVo salesTrendVo = dataAnalyticsService.getSalesForecast(salesForecastQuery);
         return R.success(salesTrendVo);
     }
 
+    // get inventory alert
     @GetMapping("/inventoryAlert")
     public R<List<InventoryAlertVo>> getInventoryAlert() {
         List<InventoryAlertVo> inventoryAlert = dataAnalyticsService.getInventoryAlert();
         return R.success(inventoryAlert);
     }
 
+    // send email to receiver
     @GetMapping("/sendEmail")
     public R<String> sendInventoryAlert() {
         dataAnalyticsService.sendInventoryAlert();

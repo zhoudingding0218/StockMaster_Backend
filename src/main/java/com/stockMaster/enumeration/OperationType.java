@@ -3,12 +3,12 @@ package com.stockMaster.enumeration;
 public enum OperationType {
 
     /**
-     * 更新操作
+     * update
      */
     UPDATE,
 
     /**
-     * 插入操作
+     * insert
      */
     INSERT
 

@@ -33,6 +33,7 @@ public class CommonController {
     }
 
 
+    // upload image to aliyun and return a link
     @PostMapping("/upload")
     public R<String> upload(MultipartFile file) {
         try {
@@ -42,11 +43,12 @@ public class CommonController {
             String filePath = aliOssUtil.upload(file.getBytes(),objectName);
             return R.success(filePath);
         }catch (IOException e){
-            log.error("文件上传失败");
+            log.error("File upload failed");
         }
-        return R.error("文件上传失败");
+        return R.error("File upload failed");
     }
 
+    // get dateList depend on type
     @GetMapping("/dateList")
     public R<List<DateVo>> dateList(DateDto dateDto){
         List<DateVo> dateVoList = new ArrayList<>();
