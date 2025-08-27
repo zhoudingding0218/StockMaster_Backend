@@ -25,4 +25,6 @@ public interface UserService {
     void deleteByEmail(String email);
 
     String getRole();
+
+    String getUserName();
 }

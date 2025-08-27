@@ -151,4 +151,11 @@ public class UserServiceImpl implements UserService {
         return userMapper.getRole(userId);
     }
 
+    @Override
+    public String getUserName() {
+        User user = userMapper.getByUserId(BaseContext.getCurrentId());
+        return user.getUsername();
+    }
+
+
 }

@@ -18,8 +18,9 @@ public class SalesForecasting {
     static RestTemplate restTemplate = new RestTemplate();
     static final String forecastServiceUrl = "http://127.0.0.1:5000/salesForecast";
 
-    @Scheduled(cron = "0 0 0 * * ?")
+    @Scheduled(cron = "0 0 * * * ?")
     public static void triggerSalesForecast() {
+        log.info("start scheduled task...");
         try {
             ResponseEntity<String> response = restTemplate.getForEntity(forecastServiceUrl, String.class);
             if (response.getStatusCode() == HttpStatus.OK) {

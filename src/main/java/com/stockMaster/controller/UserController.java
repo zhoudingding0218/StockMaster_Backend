@@ -93,4 +93,12 @@ public class UserController {
         return R.success(roleName);
     }
 
+    // get the username
+    @GetMapping("/username")
+    public R<String> getUserName(){
+        String username = userService.getUserName();
+        return R.success(username);
+    }
+
+
 }
