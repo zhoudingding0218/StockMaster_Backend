@@ -5,6 +5,8 @@ import com.stockMaster.dto.DateDto;
 import com.stockMaster.utils.AliOssUtil;
 import com.stockMaster.utils.DateUtils;
 import com.stockMaster.vo.DateVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +23,7 @@ import java.util.UUID;
 @RestController
 @Slf4j
 @RequestMapping("/common")
+@Api(tags = "公共方法")
 public class CommonController {
 
     @Autowired
@@ -35,6 +38,7 @@ public class CommonController {
 
     // upload image to aliyun and return a link
     @PostMapping("/upload")
+    @ApiOperation(value = "上传图片")
     public R<String> upload(MultipartFile file) {
         try {
             String originalFileName = file.getOriginalFilename();
@@ -50,6 +54,7 @@ public class CommonController {
 
     // get dateList depend on type
     @GetMapping("/dateList")
+    @ApiOperation(value = "日期列表")
     public R<List<DateVo>> dateList(DateDto dateDto){
         List<DateVo> dateVoList = new ArrayList<>();
         Integer type = dateDto.getType();

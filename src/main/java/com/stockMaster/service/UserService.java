@@ -22,9 +22,9 @@ public interface UserService {
 
     void update(UserDto userDto);
 
-    void deleteByEmail(String email);
+    void deleteByUserId(Long userId);
 
-    String getRole();
+    void resetPassword(UserLogin userLogin);
 
-    String getUserName();
+
 }

@@ -21,7 +21,7 @@ public interface UserMapper{
     Page<UserVo> pageQuery(UserQuery userQuery);
 
     @Select("select * from user where email = #{email}")
-    User getByUserEmail(String email);
+    User getUserByEmail(String email);
 
     @Select("select * from user where id = #{userId}")
     User getByUserId(Long userId);
@@ -41,8 +41,8 @@ public interface UserMapper{
     @Delete("delete from user_role where user_id=#{userId}")
     void deleteRole(Long userId);
 
-    @Delete("delete from user where email=#{email}")
-    void delteByEmail(String email);
+    @Delete("delete from user where id=#{userId}")
+    void deleteByUserId(Long userId);
 
     @Select("select role_name from user_role left join role on user_role.role_id = role.id where user_role.user_id=#{userId}")
     String getRole(Long userId);

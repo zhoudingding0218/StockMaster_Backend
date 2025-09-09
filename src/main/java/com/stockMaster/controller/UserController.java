@@ -11,6 +11,8 @@ import com.stockMaster.service.UserService;
 import com.stockMaster.utils.JwtUtil;
 import com.stockMaster.vo.LoginVo;
 import com.stockMaster.vo.UserVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +24,7 @@ import java.util.Map;
 
 @Slf4j
 @RestController
+@Api(tags = "用户管理")
 @RequestMapping("/user")
 public class UserController {
 
@@ -31,8 +34,8 @@ public class UserController {
     @Autowired
     private JwtProperties jwtProperties;
 
-    // login
     @PostMapping("/login")
+    @ApiOperation(value = "用户登录")
     public R<LoginVo> login(@RequestBody UserLogin userLogin){
         User user = userService.login(userLogin);
         // After successful login, generate JWT token
@@ -53,6 +56,7 @@ public class UserController {
 
     // get user list
     @GetMapping("/list")
+    @ApiOperation(value = "用户列表")
     public R<PageResult> getUserList(UserQuery userQuery){
         PageResult pageInfo = userService.getUserList(userQuery);
         return R.success(pageInfo);
@@ -60,6 +64,7 @@ public class UserController {
 
     // save user
     @PostMapping()
+    @ApiOperation(value = "添加用户")
     public R<String> save(@RequestBody UserDto user){
         userService.save(user);
         return R.success("User added successfully");
@@ -67,6 +72,7 @@ public class UserController {
 
     // get user information depend on userId
     @GetMapping("/{userId}")
+    @ApiOperation(value = "用户信息")
     public R<UserVo> getUserInfo(@PathVariable Long userId){
         UserVo userVo =userService.getUserInfo(userId);
         return R.success(userVo);
@@ -74,30 +80,26 @@ public class UserController {
 
     // update user information
     @PutMapping()
+    @ApiOperation(value = "修改用户信息")
     public R<String> update(@RequestBody UserDto userDto){
         userService.update(userDto);
         return R.success("User information updated successfully");
     }
 
-    // delete the user by user email
-    @DeleteMapping("/{email}")
-    public R<String> delete(@PathVariable String email){
-        userService.deleteByEmail(email);
+    // delete the user by userId
+    @DeleteMapping("/{userId}")
+    @ApiOperation(value = "删除用户")
+    public R<String> delete(@PathVariable Long userId){
+        userService.deleteByUserId(userId);
         return R.success("User delete successfully");
     }
 
-    // get the role of user
-    @GetMapping("/role")
-    public R<String> getRole(){
-        String roleName = userService.getRole();
-        return R.success(roleName);
-    }
-
-    // get the username
-    @GetMapping("/username")
-    public R<String> getUserName(){
-        String username = userService.getUserName();
-        return R.success(username);
+    // update password
+    @PutMapping("/resetPassword")
+    @ApiOperation(value = "修改密码")
+    public R<String> resetPassword(@RequestBody UserLogin userLogin){
+        userService.resetPassword(userLogin);
+        return R.success("Reset password successfully");
     }
 
 

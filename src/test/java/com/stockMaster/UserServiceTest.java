@@ -61,7 +61,6 @@ public class UserServiceTest {
         verify(userMapper, times(1)).insert(userCaptor.capture());
         User savedUser = userCaptor.getValue();
         assertEquals("test@example.com", savedUser.getEmail());
-        assertEquals(1, savedUser.getStatus());
         assertEquals(DigestUtils.md5DigestAsHex("123456".getBytes()), savedUser.getPassword());
 
         verify(userMapper, times(1)).insertRole(any(UserRole.class));
@@ -79,9 +78,8 @@ public class UserServiceTest {
         User mockUser = new User();
         mockUser.setEmail("test@example.com");
         mockUser.setPassword(md5Password);
-        mockUser.setStatus(1);
 
-        when(userMapper.getByUserEmail("test@example.com")).thenReturn(mockUser);
+        when(userMapper.getUserByEmail("test@example.com")).thenReturn(mockUser);
 
         User result = userService.login(login);
         assertNotNull(result);
@@ -96,9 +94,8 @@ public class UserServiceTest {
 
         User mockUser = new User();
         mockUser.setPassword(DigestUtils.md5DigestAsHex("123456".getBytes()));
-        mockUser.setStatus(1);
 
-        when(userMapper.getByUserEmail("test@example.com")).thenReturn(mockUser);
+        when(userMapper.getUserByEmail("test@example.com")).thenReturn(mockUser);
 
         Exception exception = assertThrows(RuntimeException.class, () -> userService.login(login));
         assertTrue(exception.getMessage().contains("密码错误"));

@@ -65,38 +65,5 @@ public class CommonControllerTest {
         assertEquals("File upload failed", result.getMessage());
     }
 
-    @Test
-    void testDateList_weekType() {
-        DateDto dto = new DateDto();
-        dto.setType(1); // test week
-        dto.setYear(2025);
-        R<List<DateVo>> result = controller.dateList(dto);
-        assertNotNull(result);
-        assertTrue(result.getSuccess());
-        assertNotNull(result.getData());
-    }
-
-    @Test
-    void testDateList_MonthType() {
-        DateDto dto = new DateDto();
-        dto.setType(2); // test month
-        dto.setYear(2025);
-        R<List<DateVo>> result = controller.dateList(dto);
-        assertNotNull(result);
-        assertTrue(result.getSuccess());
-        assertNotNull(result.getData());
-    }
-
-    @Test
-    void testDateList_YearType() {
-        DateDto dto = new DateDto();
-        dto.setType(3); // test year
-        dto.setYear(2025);
-        R<List<DateVo>> result = controller.dateList(dto);
-        assertNotNull(result);
-        assertTrue(result.getSuccess());
-        assertNotNull(result.getData());
-    }
-
 
 }

@@ -9,11 +9,7 @@ public interface ConfigurationService {
 
     List<ReceiverVo> getReceiverList();
 
-    List<Configuration> getProductTypeList();
-
-    List<Configuration> getTransactionTypeList();
-
-    List<String> getUserEmailList();
+    List<Configuration> getConfigurationList(String type);
 
     void addConfiguration(Configuration configuration);
 

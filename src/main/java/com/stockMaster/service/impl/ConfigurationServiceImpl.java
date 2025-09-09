@@ -41,7 +41,7 @@ public class ConfigurationServiceImpl implements ConfigurationService {
             ReceiverVo receiverVo = new ReceiverVo();
             BeanUtils.copyProperties(receiver,receiverVo);
             String email = receiver.getName();
-            User user = userMapper.getByUserEmail(email);
+            User user = userMapper.getUserByEmail(email);
             receiverVo.setUsername(user.getUsername());
             result.add(receiverVo);
         }
@@ -49,19 +49,10 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     }
 
     @Override
-    public List<Configuration> getProductTypeList() {
-        return configurationMapper.getConfigurationList("product_type");
+    public List<Configuration> getConfigurationList(String type) {
+        return configurationMapper.getConfigurationList(type);
     }
 
-    @Override
-    public List<Configuration> getTransactionTypeList() {
-        return configurationMapper.getConfigurationList("transaction_type");
-    }
-
-    @Override
-    public List<String> getUserEmailList() {
-        return userMapper.getAllUserList();
-    }
 
     @Override
     public void addConfiguration(Configuration configuration) {

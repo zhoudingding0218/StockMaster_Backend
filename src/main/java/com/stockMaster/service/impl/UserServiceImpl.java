@@ -8,6 +8,8 @@ import com.stockMaster.common.BaseContext;
 import com.stockMaster.common.CustomException;
 import com.stockMaster.common.PageResult;
 import com.stockMaster.common.R;
+import com.stockMaster.constant.PasswordConstant;
+import com.stockMaster.constant.StatusConstant;
 import com.stockMaster.dto.UserDto;
 import com.stockMaster.dto.UserLogin;
 import com.stockMaster.dto.UserQuery;
@@ -51,7 +53,7 @@ public class UserServiceImpl implements UserService {
         String password = userLogin.getPassword();
         password = DigestUtils.md5DigestAsHex(password.getBytes());
         // get user depend on user email
-        User user = userMapper.getByUserEmail(userLogin.getEmail());
+        User user = userMapper.getUserByEmail(userLogin.getEmail());
         // if user not exists
         if(user==null){
             throw new CustomException("This user is not exists");
@@ -59,10 +61,6 @@ public class UserServiceImpl implements UserService {
         // check password
         if(!user.getPassword().equals(password)){
             throw new CustomException("Password error");
-        }
-        // check user status
-        if(user.getStatus()==0){
-            throw new CustomException("This user is Unavailable");
         }
         return user;
     }
@@ -91,9 +89,8 @@ public class UserServiceImpl implements UserService {
     public void save(UserDto userDto) {
         User user = new User();
         BeanUtils.copyProperties(userDto,user);
-        String password = DigestUtils.md5DigestAsHex("123456".getBytes());
+        String password = DigestUtils.md5DigestAsHex(PasswordConstant.password_default.getBytes());
         user.setPassword(password);
-        user.setStatus(1);
         userMapper.insert(user);
         // add role
         Long roleId = userDto.getRole();
@@ -122,7 +119,7 @@ public class UserServiceImpl implements UserService {
     public void update(UserDto userDto) {
         // update user info
         userMapper.update(userDto);
-        User user = userMapper.getByUserEmail(userDto.getEmail());
+        User user = userMapper.getUserByEmail(userDto.getEmail());
         // delete role
         Long userId = user.getId();
         userMapper.deleteRole(userId);
@@ -136,25 +133,27 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public void deleteByEmail(String email) {
-        User user = userMapper.getByUserEmail(email);
-        Long userId = user.getId();
+    public void deleteByUserId(Long userId) {
         //delete user_role
         userMapper.deleteRole(userId);
         //delete user
-        userMapper.delteByEmail(email);
+        userMapper.deleteByUserId(userId);
     }
 
     @Override
-    public String getRole() {
-        Long userId = BaseContext.getCurrentId();
-        return userMapper.getRole(userId);
-    }
-
-    @Override
-    public String getUserName() {
-        User user = userMapper.getByUserId(BaseContext.getCurrentId());
-        return user.getUsername();
+    public void resetPassword(UserLogin userLogin) {
+        // get the user by user email
+        User user = userMapper.getUserByEmail(userLogin.getEmail());
+        if(user==null){
+            throw new CustomException("The user is not exists");
+        }
+        // reset password
+        String password = userLogin.getPassword();
+        password = DigestUtils.md5DigestAsHex(password.getBytes());
+        user.setPassword(password);
+        UserDto userDto = new UserDto();
+        BeanUtils.copyProperties(user,userDto);
+        userMapper.update(userDto);
     }
 
 

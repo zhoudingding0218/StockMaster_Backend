@@ -19,4 +19,6 @@ public class UserDto implements Serializable {
 
     private Long updateUser;
 
+    private String password;
+
 }
